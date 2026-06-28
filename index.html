@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recent legislation and genuinely scheduled public meetings from official Washington, Seattle, King County, and federal sources.">
+  <title>CivicTracker — Seattle and Washington</title>
+  <style>
+    :root {
+      --bg: #f3eee3;
+      --paper: #fffdf7;
+      --ink: #17201f;
+      --muted: #5d6662;
+      --line: #263a37;
+      --soft-line: #c8c8ba;
+      --accent: #b3422e;
+      --accent-dark: #84301f;
+      --green: #1f6557;
+      --gold: #a56b10;
+      --blue: #315f86;
+      --shadow: 5px 5px 0 rgba(23, 32, 31, 0.13);
+      --radius: 5px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { color-scheme: light; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    select {
+      cursor: pointer;
+    }
+
+    a { color: var(--blue); }
+
+    a:hover { color: var(--accent-dark); }
+
+    :focus-visible {
+      outline: 3px solid #f0a800;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -5rem;
+      z-index: 20;
+      background: var(--ink);
+      color: white;
+      padding: 0.7rem 1rem;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      border-bottom: 2px solid var(--line);
+      background: var(--ink);
+      color: #fffaf0;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.6rem clamp(1rem, 4vw, 2.5rem) 1.8rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      color: #f0bc9f;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4.4rem);
+      letter-spacing: -0.055em;
+      line-height: 0.95;
+    }
+
+    .dek {
+      max-width: 690px;
+      margin: 0.85rem 0 0;
+      color: #d9dfda;
+      font-size: 1rem;
+    }
+
+    .privacy-mark {
+      margin: 0;
+      max-width: 215px;
+      border: 1px solid #81908a;
+      padding: 0.7rem 0.8rem;
+      color: #d9dfda;
+      font-size: 0.76rem;
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+      display: grid;
+      grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .controls {
+      position: sticky;
+      top: 1rem;
+      padding: 1rem;
+    }
+
+    .controls h2,
+    .section-heading h2,
+    .directory h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 1rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 44px;
+      border: 1.5px solid var(--line);
+      border-radius: 3px;
+      background: white;
+      color: var(--ink);
+      padding: 0.65rem 0.7rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .button {
+      min-height: 42px;
+      border: 1.5px solid var(--line);
+      border-radius: 3px;
+      background: var(--ink);
+      color: white;
+      padding: 0.55rem 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button.secondary:hover {
+      background: #e5e1d5;
+      color: var(--ink);
+    }
+
+    .button.danger {
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .button.small {
+      min-height: 36px;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.8rem;
+    }
+
+    .backup {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--soft-line);
+    }
+
+    .backup h3 {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .fine-print {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .workspace {
+      min-width: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .source-strip {
+      padding: 0.9rem 1rem;
+    }
+
+    .source-strip h2 {
+      margin: 0 0 0.55rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .source-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .source-state {
+      border: 1px solid var(--soft-line);
+      border-radius: 999px;
+      padding: 0.3rem 0.65rem;
+      background: #f6f3ea;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 750;
+    }
+
+    .source-state[data-state="ok"] {
+      border-color: #80a69b;
+      background: #e7f1ed;
+      color: #184b40;
+    }
+
+    .source-state[data-state="loading"] {
+      border-color: #c5a15d;
+      background: #fff3d8;
+      color: #72500e;
+    }
+
+    .source-state[data-state="error"] {
+      border-color: #c77e70;
+      background: #f9e6e1;
+      color: #7a281c;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      padding: 0.2rem 0;
+    }
+
+    .result-count {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .notice {
+      border-left: 5px solid var(--gold);
+      padding: 0.85rem 1rem;
+      background: #fff5d9;
+      color: #5c4518;
+      font-size: 0.88rem;
+    }
+
+    .notice[hidden] { display: none; }
+
+    .law-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .law-card {
+      padding: 1rem 1.05rem;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-left: 7px solid var(--blue);
+      border-radius: var(--radius);
+      box-shadow: 3px 3px 0 rgba(23, 32, 31, 0.1);
+    }
+
+    .law-card[data-bucket="upcoming"] { border-left-color: var(--accent); }
+    .law-card[data-bucket="passed"] { border-left-color: var(--green); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      align-items: start;
+    }
+
+    .source-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .card-date {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: right;
+    }
+
+    .card-date strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .law-card h3 {
+      max-width: 780px;
+      margin: 0.55rem 0 0;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .identifier {
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+
+    .summary {
+      margin: 0.65rem 0 0;
+      color: #39413e;
+      font-size: 0.9rem;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      margin: 0.8rem 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .facts strong { color: var(--ink); }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      margin-top: 0.9rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--soft-line);
+    }
+
+    .evidence {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .empty {
+      padding: 2rem 1.2rem;
+      text-align: center;
+    }
+
+    .empty h3 { margin: 0; }
+    .empty p { color: var(--muted); }
+
+    .directory {
+      margin-top: 1rem;
+      padding: 1rem;
+    }
+
+    .directory > p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+
+    .directory a {
+      display: block;
+      border: 1px solid var(--soft-line);
+      padding: 0.7rem;
+      background: #f8f5ec;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .directory a:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    details {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    details p,
+    details li {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .site-footer {
+      border-top: 1.5px solid var(--line);
+      padding: 1.2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    @media (max-width: 850px) {
+      .header-inner,
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .privacy-mark { max-width: none; }
+
+      .controls { position: static; }
+
+      .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner { padding-top: 1.2rem; }
+
+      .page { padding-top: 1rem; }
+
+      .section-heading,
+      .card-top {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .card-date { text-align: left; }
+      .evidence { width: 100%; margin-left: 0; }
+      .directory-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      body { background: white; }
+      .site-header { background: white; color: black; }
+      .site-header .dek, .site-header .privacy-mark, .eyebrow { color: #333; }
+      .controls, .source-strip, .directory, details, .site-footer, .save-button, #refresh-button { display: none !important; }
+      .page { display: block; max-width: none; padding: 0; }
+      .law-card { box-shadow: none; break-inside: avoid; margin-bottom: 0.6rem; }
+      .card-actions { border: 0; padding-top: 0.3rem; }
+      a { color: black; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Official records, gathered in one place</p>
+        <h1>CivicTracker</h1>
+        <p class="dek">Follow recent bills, ordinances, and genuinely scheduled public meetings in Washington, Seattle, King County, and Congress.</p>
+      </div>
+      <p class="privacy-mark">No account. No tracking. Saved items stay in this browser.</p>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside class="panel controls" aria-labelledby="filter-heading">
+      <h2 id="filter-heading">Find civic activity</h2>
+
+      <div class="field">
+        <label for="source-filter">Jurisdiction</label>
+        <select id="source-filter">
+          <option value="all">All live sources</option>
+          <option value="wa" selected>Washington State</option>
+          <option value="seattle">Seattle</option>
+          <option value="king">King County</option>
+          <option value="congress">United States Congress</option>
+          <option value="saved">My saved items</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bucket-filter">Stage</label>
+        <select id="bucket-filter">
+          <option value="all">All stages</option>
+          <option value="upcoming">Scheduled / upcoming</option>
+          <option value="passed">Passed / enacted</option>
+          <option value="active">In progress / recent action</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="days-filter">Timeframe</label>
+        <select id="days-filter">
+          <option value="14">14 days</option>
+          <option value="30">30 days</option>
+          <option value="60">60 days</option>
+          <option value="90">90 days</option>
+          <option value="180" selected>6 months</option>
+          <option value="365">1 year</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search-input">Search</label>
+        <input id="search-input" type="search" placeholder="housing, schools, transit…" autocomplete="off">
+      </div>
+
+      <div class="button-row">
+        <button class="button" id="refresh-button" type="button">Refresh live data</button>
+        <button class="button secondary" id="print-button" type="button">Print list</button>
+      </div>
+
+      <section class="backup" aria-labelledby="backup-heading">
+        <h3 id="backup-heading">Saved-item backup</h3>
+        <div class="button-row">
+          <button class="button secondary small" id="export-button" type="button">Export backup</button>
+          <button class="button secondary small" id="import-button" type="button">Import backup</button>
+          <button class="button secondary danger small" id="clear-button" type="button">Clear saved</button>
+        </div>
+        <input class="visually-hidden" id="import-file" type="file" accept=".json,application/json" tabindex="-1">
+        <p class="fine-print">Your filters and saved records are stored only on this device.</p>
+      </section>
+    </aside>
+
+    <main class="workspace" id="results">
+      <section class="panel source-strip" aria-labelledby="source-status-heading">
+        <h2 id="source-status-heading">Source status</h2>
+        <div class="source-list" id="source-status-list"></div>
+      </section>
+
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="section-heading">
+        <h2>Records</h2>
+        <p class="result-count" id="result-count" aria-live="polite">Loading official sources…</p>
+      </div>
+
+      <section class="law-list" id="law-list" aria-busy="true"></section>
+
+      <section class="panel directory" aria-labelledby="directory-heading">
+        <h2 id="directory-heading">Official local source directory</h2>
+        <p>These jurisdictions do not appear in the live list yet. The links go straight to their official government sites; nothing here is pretending to be tracked.</p>
+        <div class="directory-grid">
+          <a href="https://marysvillewa.gov/27/Government" target="_blank" rel="noopener">Marysville government ↗</a>
+          <a href="https://www.oakharbor.gov/" target="_blank" rel="noopener">Oak Harbor government ↗</a>
+          <a href="https://www.ci.blackdiamond.wa.us/" target="_blank" rel="noopener">Black Diamond government ↗</a>
+          <a href="https://snohomishcountywa.gov/" target="_blank" rel="noopener">Snohomish County ↗</a>
+          <a href="https://www.islandcountywa.gov/" target="_blank" rel="noopener">Island County ↗</a>
+          <a href="https://www.piercecountywa.gov/" target="_blank" rel="noopener">Pierce County ↗</a>
+        </div>
+      </section>
+
+      <details class="panel">
+        <summary>What this tracker can — and cannot — tell you</summary>
+        <p>CivicTracker gathers records from official government feeds. “Scheduled” means the source supplied a future agenda or hearing date. “Passed / enacted” requires a passed or enactment date, or an official status that clearly says the measure became law.</p>
+        <p>Feeds can be delayed, incomplete, or temporarily unavailable. A bill may change after it appears here. Open the official record before making legal, financial, or public-comment decisions.</p>
+        <p>The app deliberately does not invent summaries. Long official titles may be a little bureaucratic. That is preferable to making up a friendlier law that does not exist.</p>
+      </details>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Saved locally in this browser. Live data remains the responsibility of its official source.
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "sassBackwards.civicTracker.v1";
+      const SOURCE_LABELS = {
+        wa: "Washington",
+        seattle: "Seattle",
+        king: "King County",
+        congress: "Congress",
+      };
+      const SOURCE_ORDER = ["wa", "seattle", "king", "congress"];
+
+      const elements = {
+        sourceFilter: document.getElementById("source-filter"),
+        bucketFilter: document.getElementById("bucket-filter"),
+        daysFilter: document.getElementById("days-filter"),
+        searchInput: document.getElementById("search-input"),
+        refreshButton: document.getElementById("refresh-button"),
+        printButton: document.getElementById("print-button"),
+        exportButton: document.getElementById("export-button"),
+        importButton: document.getElementById("import-button"),
+        clearButton: document.getElementById("clear-button"),
+        importFile: document.getElementById("import-file"),
+        sourceStatusList: document.getElementById("source-status-list"),
+        notice: document.getElementById("notice"),
+        resultCount: document.getElementById("result-count"),
+        lawList: document.getElementById("law-list"),
+      };
+
+      const state = {
+        items: [],
+        savedItems: {},
+        sourceStatus: {},
+        settings: {
+          source: "wa",
+          bucket: "all",
+          days: "180",
+          search: "",
+        },
+      };
+
+      function readStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return;
+          if (parsed.settings && typeof parsed.settings === "object") {
+            state.settings = { ...state.settings, ...parsed.settings };
+          }
+          if (parsed.savedItems && typeof parsed.savedItems === "object" && !Array.isArray(parsed.savedItems)) {
+            state.savedItems = parsed.savedItems;
+          }
+        } catch (error) {
+          showNotice("Saved data could not be read. The live tracker will still work.", "error");
+        }
+      }
+
+      function writeStorage() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              version: 1,
+              settings: state.settings,
+              savedItems: state.savedItems,
+            }),
+          );
+        } catch (error) {
+          showNotice("This browser would not save the change locally.", "error");
+        }
+      }
+
+      function applyStoredSettings() {
+        const available = (select, value) =>
+          Array.from(select.options).some((option) => option.value === value);
+        if (available(elements.sourceFilter, state.settings.source)) {
+          elements.sourceFilter.value = state.settings.source;
+        }
+        if (available(elements.bucketFilter, state.settings.bucket)) {
+          elements.bucketFilter.value = state.settings.bucket;
+        }
+        if (available(elements.daysFilter, state.settings.days)) {
+          elements.daysFilter.value = state.settings.days;
+        }
+        elements.searchInput.value = String(state.settings.search || "");
+      }
+
+      function captureSettings() {
+        state.settings = {
+          source: elements.sourceFilter.value,
+          bucket: elements.bucketFilter.value,
+          days: elements.daysFilter.value,
+          search: elements.searchInput.value,
+        };
+        writeStorage();
+      }
+
+      function showNotice(message, kind = "info") {
+        elements.notice.textContent = message;
+        elements.notice.hidden = !message;
+        elements.notice.style.borderLeftColor = kind === "error" ? "var(--accent)" : "var(--gold)";
+      }
+
+      function formatDate(value) {
+        if (!value) return "Date not supplied";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "Date not supplied";
+        return new Intl.DateTimeFormat("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }).format(date);
+      }
+
+      function shortStatus(status) {
+        const cleaned = String(status || "Status not supplied").replace(/\s+/g, " ").trim();
+        return cleaned.length > 180 ? `${cleaned.slice(0, 177)}…` : cleaned;
+      }
+
+      function itemSearchText(item) {
+        return [
+          item.identifier,
+          item.title,
+          item.summary,
+          item.status,
+          item.jurisdiction,
+          item.type,
+          item.body,
+          item.sponsor,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+      }
+
+      function filteredItems() {
+        const source = elements.sourceFilter.value;
+        const bucket = elements.bucketFilter.value;
+        const query = elements.searchInput.value.trim().toLowerCase();
+        let items =
+          source === "saved"
+            ? Object.values(state.savedItems)
+            : state.items.filter((item) => source === "all" || item.source === source);
+
+        if (bucket !== "all") {
+          items = items.filter((item) => item.bucket === bucket);
+        }
+        if (query) {
+          items = items.filter((item) => itemSearchText(item).includes(query));
+        }
+
+        return items.sort((a, b) => {
+          const aTime = new Date(a.date || 0).getTime();
+          const bTime = new Date(b.date || 0).getTime();
+          return bucket === "upcoming" ? aTime - bTime : bTime - aTime;
+        });
+      }
+
+      function appendFact(list, label, value) {
+        if (!value) return;
+        const item = document.createElement("li");
+        const strong = document.createElement("strong");
+        strong.textContent = `${label}: `;
+        item.append(strong, document.createTextNode(String(value)));
+        list.appendChild(item);
+      }
+
+      function createCard(item) {
+        const card = document.createElement("article");
+        card.className = "law-card";
+        card.dataset.bucket = item.bucket || "active";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const sourceLabel = document.createElement("p");
+        sourceLabel.className = "source-label";
+        sourceLabel.textContent = `${item.jurisdiction || "Official source"} · ${item.type || "Record"}`;
+
+        const date = document.createElement("div");
+        date.className = "card-date";
+        const dateLabel = document.createElement("span");
+        dateLabel.textContent = item.dateLabel || "Latest action";
+        const dateValue = document.createElement("strong");
+        dateValue.textContent = formatDate(item.date);
+        date.append(dateLabel, dateValue);
+        top.append(sourceLabel, date);
+
+        const heading = document.createElement("h3");
+        const identifier = document.createElement("span");
+        identifier.className = "identifier";
+        identifier.textContent = item.identifier || "Record";
+        heading.append(identifier, document.createTextNode(` — ${item.title || "Official record"}`));
+
+        card.append(top, heading);
+
+        const statusText = shortStatus(item.status);
+        if (item.summary && item.summary.trim() && item.summary.trim() !== statusText) {
+          const summary = document.createElement("p");
+          summary.className = "summary";
+          summary.textContent = item.summary;
+          card.appendChild(summary);
+        }
+
+        const facts = document.createElement("ul");
+        facts.className = "facts";
+        appendFact(facts, "Official status", statusText);
+        appendFact(facts, "Body", item.body);
+        appendFact(facts, "Sponsor", item.sponsor);
+        appendFact(facts, "Location", item.location);
+        card.appendChild(facts);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const officialLink = document.createElement("a");
+        officialLink.className = "button small";
+        officialLink.href = item.officialUrl || item.sourceUrl;
+        officialLink.target = "_blank";
+        officialLink.rel = "noopener";
+        officialLink.textContent = "Open official record ↗";
+
+        const saveButton = document.createElement("button");
+        saveButton.className = "button secondary small save-button";
+        saveButton.type = "button";
+        saveButton.dataset.itemId = item.id;
+        const saved = Boolean(state.savedItems[item.id]);
+        saveButton.textContent = saved ? "Remove saved item" : "Save item";
+        saveButton.setAttribute("aria-pressed", String(saved));
+
+        const evidence = document.createElement("span");
+        evidence.className = "evidence";
+        evidence.textContent = item.evidence || "Official source";
+
+        actions.append(officialLink, saveButton, evidence);
+        card.appendChild(actions);
+        return card;
+      }
+
+      function renderResults() {
+        const items = filteredItems();
+        elements.lawList.replaceChildren();
+        elements.lawList.setAttribute("aria-busy", "false");
+
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "panel empty";
+          const heading = document.createElement("h3");
+          heading.textContent =
+            elements.sourceFilter.value === "saved" ? "No saved items yet" : "No matching records";
+          const message = document.createElement("p");
+          message.textContent =
+            elements.sourceFilter.value === "saved"
+              ? "Use “Save item” on any official record you want to keep."
+              : "Try a broader timeframe, another stage, or fewer search words.";
+          empty.append(heading, message);
+          elements.lawList.appendChild(empty);
+        } else {
+          const fragment = document.createDocumentFragment();
+          items.forEach((item) => fragment.appendChild(createCard(item)));
+          elements.lawList.appendChild(fragment);
+        }
+
+        elements.resultCount.textContent = `${items.length} ${items.length === 1 ? "record" : "records"}`;
+      }
+
+      function renderSourceStatus() {
+        const fragment = document.createDocumentFragment();
+        SOURCE_ORDER.forEach((source) => {
+          const status = state.sourceStatus[source] || { state: "idle", text: "Not loaded" };
+          const badge = document.createElement("span");
+          badge.className = "source-state";
+          badge.dataset.state = status.state;
+          badge.textContent = `${SOURCE_LABELS[source]}: ${status.text}`;
+          fragment.appendChild(badge);
+        });
+        elements.sourceStatusList.replaceChildren(fragment);
+      }
+
+      function dedupeItems(items) {
+        const byId = new Map();
+        items.forEach((item) => {
+          if (item && item.id) byId.set(item.id, item);
+        });
+        return Array.from(byId.values());
+      }
+
+      async function loadSource(source, days) {
+        state.sourceStatus[source] = { state: "loading", text: "Checking…" };
+        renderSourceStatus();
+
+        try {
+          const response = await fetch(
+            `/api/civic-data?source=${encodeURIComponent(source)}&days=${encodeURIComponent(days)}`,
+            { cache: "no-cache" },
+          );
+          const data = await response.json();
+          if (!response.ok || data.error) {
+            throw new Error(data.detail || data.error || `Source returned ${response.status}.`);
+          }
+          state.items = state.items.filter((item) => item.source !== source);
+          state.items.push(...(Array.isArray(data.items) ? data.items : []));
+          state.items = dedupeItems(state.items);
+
+          if (data.needsKey) {
+            state.sourceStatus[source] = { state: "idle", text: "API key needed" };
+          } else {
+            const count = Array.isArray(data.items) ? data.items.length : 0;
+            state.sourceStatus[source] = {
+              state: "ok",
+              text: `${count} ${count === 1 ? "record" : "records"}`,
+            };
+          }
+        } catch (error) {
+          state.sourceStatus[source] = {
+            state: "error",
+            text: "Unavailable",
+          };
+        }
+        renderSourceStatus();
+        renderResults();
+      }
+
+      async function refreshLiveData() {
+        if (location.protocol === "file:") {
+          SOURCE_ORDER.forEach((source) => {
+            state.sourceStatus[source] = { state: "error", text: "Deploy to load" };
+          });
+          renderSourceStatus();
+          renderResults();
+          showNotice("The interface works locally, but live government feeds require the included Netlify function. Deploy this folder through Git or run it with Netlify Dev.", "info");
+          return;
+        }
+
+        elements.refreshButton.disabled = true;
+        elements.refreshButton.textContent = "Refreshing…";
+        showNotice("");
+        state.items = [];
+        elements.lawList.setAttribute("aria-busy", "true");
+
+        await Promise.allSettled(
+          SOURCE_ORDER.map((source) => loadSource(source, elements.daysFilter.value)),
+        );
+
+        const failures = SOURCE_ORDER.filter(
+          (source) => state.sourceStatus[source] && state.sourceStatus[source].state === "error",
+        );
+        if (failures.length) {
+          const labels = failures.map((source) => SOURCE_LABELS[source]).join(", ");
+          showNotice(`Some sources are not available: ${labels}. Other official feeds are still shown.`, "error");
+        } else {
+          showNotice("Live data refreshed from official sources.", "info");
+        }
+        elements.refreshButton.disabled = false;
+        elements.refreshButton.textContent = "Refresh live data";
+      }
+
+      function toggleSaved(itemId) {
+        if (state.savedItems[itemId]) {
+          delete state.savedItems[itemId];
+          showNotice("Removed from saved items.", "info");
+        } else {
+          const item = state.items.find((candidate) => candidate.id === itemId);
+          if (!item) {
+            showNotice("That record is no longer in the current list.", "error");
+            return;
+          }
+          state.savedItems[itemId] = { ...item, savedAt: new Date().toISOString() };
+          showNotice("Saved on this device.", "info");
+        }
+        writeStorage();
+        renderResults();
+      }
+
+      function exportBackup() {
+        const payload = {
+          app: "civictracker",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data: { savedItems: state.savedItems },
+          settings: state.settings,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `civictracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+        showNotice("Backup exported.", "info");
+      }
+
+      async function importBackup(file) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (
+            !parsed ||
+            parsed.app !== "civictracker" ||
+            parsed.version !== 1 ||
+            !parsed.data ||
+            typeof parsed.data.savedItems !== "object" ||
+            Array.isArray(parsed.data.savedItems)
+          ) {
+            throw new Error("Wrong backup shape");
+          }
+          state.savedItems = parsed.data.savedItems;
+          if (parsed.settings && typeof parsed.settings === "object") {
+            state.settings = { ...state.settings, ...parsed.settings };
+            applyStoredSettings();
+          }
+          writeStorage();
+          renderResults();
+          showNotice("Import complete.", "info");
+        } catch (error) {
+          showNotice("That file does not look like a CivicTracker backup.", "error");
+        } finally {
+          elements.importFile.value = "";
+        }
+      }
+
+      function clearSaved() {
+        const count = Object.keys(state.savedItems).length;
+        if (!count) {
+          showNotice("There are no saved items to clear.", "info");
+          return;
+        }
+        if (!window.confirm(`Clear ${count} saved ${count === 1 ? "item" : "items"} from this browser?`)) {
+          return;
+        }
+        state.savedItems = {};
+        writeStorage();
+        renderResults();
+        showNotice("Saved items cleared.", "info");
+      }
+
+      elements.sourceFilter.addEventListener("change", () => {
+        captureSettings();
+        renderResults();
+      });
+
+      elements.bucketFilter.addEventListener("change", () => {
+        captureSettings();
+        renderResults();
+      });
+
+      elements.daysFilter.addEventListener("change", () => {
+        captureSettings();
+        refreshLiveData();
+      });
+
+      elements.searchInput.addEventListener("input", () => {
+        captureSettings();
+        renderResults();
+      });
+
+      elements.refreshButton.addEventListener("click", refreshLiveData);
+      elements.printButton.addEventListener("click", () => window.print());
+      elements.exportButton.addEventListener("click", exportBackup);
+      elements.importButton.addEventListener("click", () => elements.importFile.click());
+      elements.clearButton.addEventListener("click", clearSaved);
+      elements.importFile.addEventListener("change", () => {
+        const file = elements.importFile.files && elements.importFile.files[0];
+        if (file) importBackup(file);
+      });
+
+      elements.lawList.addEventListener("click", (event) => {
+        const button = event.target.closest(".save-button");
+        if (!button) return;
+        toggleSaved(button.dataset.itemId);
+      });
+
+      readStorage();
+      applyStoredSettings();
+      renderSourceStatus();
+      renderResults();
+      refreshLiveData();
+    })();
+  </script>
+</body>
+</html>
